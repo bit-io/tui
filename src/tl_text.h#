@@ -23,11 +23,9 @@ end
 
 ;;@internal
 pub fn char_count(s: string) -> int is
-    let mut i: int = 0
-    while s[i..i + 1] != "" is
-        i = i + 1
-    end
-    return i
+    ;; Długość w bajtach (tak tnie backend C++). Nie czytamy poza koniec
+    ;; stringa: h# 1.1 robi wtedy panic zamiast zwracać "".
+    return s.len()
 end
 
 pub fn trim_str(s: string) -> string is
